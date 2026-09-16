@@ -1,0 +1,40 @@
+<section class="qualify-page section-dark">
+  <div class="container qualify-grid">
+    <div class="qualify-copy">
+      <p class="eyebrow" id="qualifyEyebrow">{{eyebrow}}</p>
+      <h1 id="qualifyHeadline">{{headline}}</h1>
+      <p class="qualify-sub">{{sub}}</p>
+      <div class="qualify-proof" aria-label="Como funciona">
+        <span>Poucas perguntas</span>
+        <span>Mensagem preparada</span>
+        <span>Atendimento pelo WhatsApp</span>
+      </div>
+    </div>
+
+    <form class="quiz-card" id="leadQuiz" novalidate>
+      <div class="quiz-head">
+        <div class="progress-row">
+          <span id="progressText">Pergunta 1 de {{total}}</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body" id="quizBody" aria-live="polite"></div>
+      <div class="result-panel" id="resultPanel" aria-live="polite"></div>
+
+      <div class="quiz-foot" id="quizFoot">
+        <button class="btn-secondary" type="button" id="backButton">Voltar ao site</button>
+        <button class="btn-primary" type="button" id="nextButton">Continuar</button>
+      </div>
+    </form>
+  </div>
+</section>
+<div class="qualify-note section"><div class="container"><p class="small">Seus dados são usados apenas para o atendimento da sua solicitação. Nenhum dado é vendido ou compartilhado. As respostas deste formulário são enviadas diretamente ao WhatsApp de Natalia, junto com a sua mensagem.</p></div></div>
+<script>
+window.QUALIFICACAO_CONFIG = {{config}};
+window.QUALIFICACAO_IMOVEIS = {{imoveis}};
+</script>
+<script src="/assets/js/qualificacao.js" defer></script>

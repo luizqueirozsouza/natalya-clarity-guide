@@ -1,0 +1,376 @@
+{
+  "whatsapp": "5519991000996",
+  "servicos": [
+    {
+      "slug": "geral",
+      "titulo": "Conversa inicial",
+      "eyebrow": "Atendimento imobiliário",
+      "headline": "Vamos começar pela <em>sua</em> necessidade.",
+      "sub": "Responda poucas perguntas para entendermos o que você procura e continuarmos com contexto no WhatsApp.",
+      "serviceName": "atendimento imobiliário",
+      "storageKey": "nh_form_qualificacao_geral",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "assunto",
+          "titulo": "Sobre o que você quer conversar?",
+          "ajuda": "Escolha o assunto mais próximo do seu momento para direcionar a conversa.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "comprar", "rotulo": "Comprar um imóvel", "descricao": "Estou buscando um novo endereço." },
+            { "valor": "vender", "rotulo": "Vender meu imóvel", "descricao": "Sou proprietário(a) e quero orientação." },
+            { "valor": "consultoria", "rotulo": "Consultoria", "descricao": "Para minha empresa ou minha atuação." },
+            { "valor": "mentoria", "rotulo": "Mentoria Premium", "descricao": "Quero desenvolver minha carreira de corretor." },
+            { "valor": "curso", "rotulo": "Curso gravado", "descricao": "Quero aprender locação e administração." },
+            { "valor": "emine", "rotulo": "EMINÉ", "descricao": "Quero conhecer a escola de desenvolvimento." },
+            { "valor": "outro", "rotulo": "Outro assunto", "descricao": "Outra necessidade ou dúvida." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende avançar?",
+          "ajuda": "Essa resposta ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero avançar assim que possível." },
+            { "valor": "proximas_semanas", "rotulo": "Nas próximas semanas", "descricao": "Quero organizar em breve." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Estou só pesquisando", "descricao": "Ainda estou comparando possibilidades." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "imovel",
+      "titulo": "Encontrar um imóvel",
+      "eyebrow": "Compra de imóvel",
+      "headline": "Que tipo de <em>endereço</em> você procura?",
+      "sub": "Algumas perguntas rápidas para direcionar sua busca e já levar o contexto para o WhatsApp.",
+      "serviceName": "compra de imóvel em Campinas",
+      "storageKey": "nh_form_qualificacao_imovel",
+      "parametroImovel": true,
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "regiao",
+          "titulo": "Qual região você procura?",
+          "ajuda": "Se já sabe o bairro, escolha a região ou conte no campo seguinte.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "cambui", "rotulo": "Cambuí", "descricao": "Região central, arborizada e com serviços." },
+            { "valor": "sousas", "rotulo": "Sousas", "descricao": "Charme e qualidade de vida perto do verde." },
+            { "valor": "taquaral", "rotulo": "Taquaral", "descricao": "Perto da Lagoa e da vida esportiva." },
+            { "valor": "centro", "rotulo": "Centro de Campinas", "descricao": "Conveniência e proximidade do comércio." },
+            { "valor": "outra_regiao", "rotulo": "Outra região de Campinas", "descricao": "Informe no WhatsApp qual região prefere." },
+            { "valor": "ainda_nao_sei", "rotulo": "Ainda não sei", "descricao": "Quero orientação para decidir." }
+          ]
+        },
+        {
+          "id": "faixa_valor",
+          "titulo": "Qual a faixa de valor?",
+          "ajuda": "Isso ajuda a selecionar imóveis adequados ao seu momento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "ate_500", "rotulo": "Até R$ 500 mil", "descricao": "Apartamentos e casas de entrada." },
+            { "valor": "500_a_1m", "rotulo": "R$ 500 mil a R$ 1 milhão", "descricao": "Apartamentos médios e casas." },
+            { "valor": "1m_a_3m", "rotulo": "R$ 1 milhão a R$ 3 milhões", "descricao": "Imóveis de maior metragem." },
+            { "valor": "acima_3m", "rotulo": "Acima de R$ 3 milhões", "descricao": "Alto padrão e exclusivos." },
+            { "valor": "prefiro_conversar", "rotulo": "Prefiro conversar", "descricao": "Prefiro alinhar diretamente." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende se mudar?",
+          "ajuda": "Ajuda a priorizar os imóveis e o ritmo do atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero avançar assim que possível." },
+            { "valor": "proximos_3_meses", "rotulo": "Nos próximos 3 meses", "descricao": "Busca ativa em breve." },
+            { "valor": "proximos_6_meses", "rotulo": "Nos próximos 6 meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Só pesquisando agora", "descricao": "Estou conhecendo as opções." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "venda",
+      "titulo": "Vender meu imóvel",
+      "eyebrow": "Para proprietários",
+      "headline": "Seu imóvel merece uma condução <em>cuidadosa.</em>",
+      "sub": "Poucas perguntas sobre o imóvel para preparar o atendimento e já informar o contexto no WhatsApp.",
+      "serviceName": "venda de imóvel",
+      "storageKey": "nh_form_qualificacao_venda",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "tipo_imovel",
+          "titulo": "Que tipo de imóvel você quer vender?",
+          "ajuda": "Escolha a categoria mais próxima.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "apartamento", "rotulo": "Apartamento", "descricao": "Inclui coberturas e flats." },
+            { "valor": "casa", "rotulo": "Casa", "descricao": "Casa em terreno próprio." },
+            { "valor": "casa_condominio", "rotulo": "Casa em condomínio", "descricao": "Dentro de condomínio fechado." },
+            { "valor": "terreno", "rotulo": "Terreno", "descricao": "Terreno ou área." },
+            { "valor": "outro", "rotulo": "Outro tipo", "descricao": "Outra categoria de imóvel." }
+          ]
+        },
+        {
+          "id": "bairro_imovel",
+          "titulo": "Em qual bairro ou região ele fica?",
+          "ajuda": "Escreva o bairro e a cidade do imóvel.",
+          "tipo": "texto",
+          "obrigatoria": true,
+          "rotulo": "Bairro / região",
+          "placeholder": "Ex.: Cambuí, Campinas"
+        },
+        {
+          "id": "expectativa",
+          "titulo": "O que você espera do atendimento?",
+          "ajuda": "Entenda melhor seu momento para orientar os próximos passos.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "avaliacao", "rotulo": "Uma avaliação do valor", "descricao": "Quero entender o valor do meu imóvel." },
+            { "valor": "agilidade", "rotulo": "Agilidade na venda", "descricao": "Quero apresentar e negociar meu imóvel." },
+            { "valor": "processo", "rotulo": "Entender o processo", "descricao": "Quero saber como funciona a venda." },
+            { "valor": "decidindo", "rotulo": "Ainda estou decidindo", "descricao": "Quero apenas conversar." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende vender?",
+          "ajuda": "Ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero iniciar em breve." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou organizando o momento." },
+            { "valor": "avaliando", "rotulo": "Estou só avaliando", "descricao": "Ainda não defini o prazo." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "consultoria",
+      "titulo": "Consultorias",
+      "eyebrow": "Para empresas e profissionais",
+      "headline": "Orientações para uma operação mais <em>organizada.</em>",
+      "sub": "Conte seu perfil e seu momento para direcionarmos a consultoria certa.",
+      "serviceName": "consultoria imobiliária",
+      "storageKey": "nh_form_qualificacao_consultoria",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "perfil",
+          "titulo": "Qual é o seu perfil?",
+          "ajuda": "As consultorias atendem diferentes profissionais.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "corretor", "rotulo": "Corretor de imóveis", "descricao": "Atuo no mercado imobiliário." },
+            { "valor": "empresa", "rotulo": "Imobiliária ou empresa", "descricao": "Represento uma operação." },
+            { "valor": "estudante", "rotulo": "Estudante", "descricao": "Estou me preparando para o setor." },
+            { "valor": "outro", "rotulo": "Outro perfil", "descricao": "Outro tipo de interesse." }
+          ]
+        },
+        {
+          "id": "tema",
+          "titulo": "Qual assunto mais te ajuda agora?",
+          "ajuda": "Escolha o tema que quer organizar.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "locacao", "rotulo": "Locação", "descricao": "Processos e rotinas de locação." },
+            { "valor": "administracao", "rotulo": "Administração imobiliária", "descricao": "Gestão e organização da operação." },
+            { "valor": "contratos", "rotulo": "Contratos e documentos", "descricao": "Leitura, elaboração e pontos de atenção." },
+            { "valor": "estrutura", "rotulo": "Estrutura e processos", "descricao": "Organizar a atuação da empresa." },
+            { "valor": "outro", "rotulo": "Outro tema", "descricao": "Outro assunto específico." }
+          ]
+        },
+        {
+          "id": "modalidade",
+          "titulo": "Qual formato você prefere?",
+          "ajuda": "Entenda a diferença entre as modalidades.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "rapida", "rotulo": "Consultoria rápida", "descricao": "Orientação pontual para uma situação específica." },
+            { "valor": "premium", "rotulo": "Consultoria premium", "descricao": "Aprofundada, com acompanhamento da operação." },
+            { "valor": "nao_sei", "rotulo": "Ainda não sei", "descricao": "Quero orientação para escolher." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende começar?",
+          "ajuda": "Ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero iniciar em breve." },
+            { "valor": "proximas_semanas", "rotulo": "Nas próximas semanas", "descricao": "Estou organizando minha agenda." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Só pesquisando", "descricao": "Estou conhecendo as opções." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mentoria",
+      "titulo": "Mentoria Premium",
+      "eyebrow": "Para corretores",
+      "headline": "Autonomia para conduzir <em>seus</em> atendimentos.",
+      "sub": "Conte seu momento e o que você quer desenvolver para a mentoria te ajudar de verdade.",
+      "serviceName": "Mentoria Premium",
+      "storageKey": "nh_form_qualificacao_mentoria",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "momento",
+          "titulo": "Qual é o seu momento na carreira?",
+          "ajuda": "Isso ajuda a personalizar o acompanhamento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "iniciando", "rotulo": "Estou começando", "descricao": "Estou ingressando na carreira." },
+            { "valor": "inseguro", "rotulo": "Atuo, mas me sinto inseguro", "descricao": "Falta confiança e método." },
+            { "valor": "organizar", "rotulo": "Quero organizar minha atuação", "descricao": "Já atuo, mas de forma improvisada." },
+            { "valor": "evoluir", "rotulo": "Quero evoluir a captação", "descricao": "Quero melhorar negociação e relacionamento." }
+          ]
+        },
+        {
+          "id": "objetivo",
+          "titulo": "O que você mais quer desenvolver?",
+          "ajuda": "Escolha o que é prioridade hoje.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "processo", "rotulo": "Visão do processo", "descricao": "Entender o fluxo de ponta a ponta." },
+            { "valor": "autonomia", "rotulo": "Autonomia", "descricao": "Conduzir sozinho com segurança." },
+            { "valor": "comunicacao", "rotulo": "Comunicação e negociação", "descricao": "Melhorar conversas e fechamentos." },
+            { "valor": "rotina", "rotulo": "Rotina e organização", "descricao": "Estruturar o dia a dia." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende começar?",
+          "ajuda": "Ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero iniciar em breve." },
+            { "valor": "proximas_semanas", "rotulo": "Nas próximas semanas", "descricao": "Estou organizando minha agenda." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Só pesquisando", "descricao": "Estou conhecendo as opções." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "curso",
+      "titulo": "Curso gravado",
+      "eyebrow": "Formação profissional",
+      "headline": "Conhecimento para uma atuação mais <em>segura.</em>",
+      "sub": "Conte seu interesse para sabermos como o curso pode te ajudar.",
+      "serviceName": "curso gravado de locação e administração imobiliária",
+      "storageKey": "nh_form_qualificacao_curso",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "foco",
+          "titulo": "O que mais te interessa no curso?",
+          "ajuda": "Escolha o tema que mais se conecta com você.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "locacao", "rotulo": "Locação", "descricao": "Legislação e fundamentos de locação." },
+            { "valor": "administracao", "rotulo": "Administração imobiliária", "descricao": "Rotinas e gestão da administração." },
+            { "valor": "contratos", "rotulo": "Contratos", "descricao": "Tipos de contratos e pontos de atenção." },
+            { "valor": "geral", "rotulo": "Fundamentos gerais", "descricao": "Quero a base completa." }
+          ]
+        },
+        {
+          "id": "objetivo",
+          "titulo": "Qual é o seu objetivo?",
+          "ajuda": "Ajuda a orientar suas expectativas.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "comecar", "rotulo": "Começar com base", "descricao": "Estou ingressando no setor." },
+            { "valor": "aprofundar", "rotulo": "Aprofundar conhecimento", "descricao": "Já atuo e quero evoluir." },
+            { "valor": "revisar", "rotulo": "Revisar fundamentos", "descricao": "Quero consolidar o que sei." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende começar?",
+          "ajuda": "Ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero iniciar em breve." },
+            { "valor": "proximas_semanas", "rotulo": "Nas próximas semanas", "descricao": "Estou organizando minha agenda." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Só pesquisando", "descricao": "Estou conhecendo as opções." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "emine",
+      "titulo": "EMINÉ",
+      "eyebrow": "Desenvolvimento profissional",
+      "headline": "Método e direção para o <em>corretor.</em>",
+      "sub": "Conte seu momento para conhecer a EMINÉ da forma certa.",
+      "serviceName": "EMINÉ",
+      "storageKey": "nh_form_qualificacao_emine",
+      "welcome": "Olá, Natalia! Preenchi o formulário pelo site. Minhas respostas para agilizar o atendimento:",
+      "questoes": [
+        {
+          "id": "perfil",
+          "titulo": "Qual é o seu momento?",
+          "ajuda": "A EMINÉ atende diferentes etapas da carreira.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "iniciante", "rotulo": "Corretor iniciante", "descricao": "Estou começando a atuar." },
+            { "valor": "atuacao", "rotulo": "Corretor em atuação", "descricao": "Já atuo e quero evoluir." },
+            { "valor": "ingressar", "rotulo": "Quero ingressar", "descricao": "Ainda não atuo no setor." },
+            { "valor": "empresa", "rotulo": "Empresa / equipe", "descricao": "Quero formar minha equipe." }
+          ]
+        },
+        {
+          "id": "objetivo",
+          "titulo": "O que você busca?",
+          "ajuda": "Ajuda a indicar o caminho dentro da EMINÉ.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "metodo", "rotulo": "Método e direção", "descricao": "Quero estrutura para atuar." },
+            { "valor": "desenvolvimento", "rotulo": "Desenvolvimento profissional", "descricao": "Quero evoluir como profissional." },
+            { "valor": "formacao", "rotulo": "Formação de equipe", "descricao": "Quero desenvolver meu time." }
+          ]
+        },
+        {
+          "id": "prazo",
+          "titulo": "Quando pretende começar?",
+          "ajuda": "Ajuda a priorizar o atendimento.",
+          "tipo": "single",
+          "obrigatoria": true,
+          "opcoes": [
+            { "valor": "o_quanto_antes", "rotulo": "O quanto antes", "descricao": "Quero iniciar em breve." },
+            { "valor": "proximas_semanas", "rotulo": "Nas próximas semanas", "descricao": "Estou organizando minha agenda." },
+            { "valor": "proximos_meses", "rotulo": "Nos próximos meses", "descricao": "Estou planejando com calma." },
+            { "valor": "pesquisando", "rotulo": "Só pesquisando", "descricao": "Estou conhecendo as opções." }
+          ]
+        }
+      ]
+    }
+  ]
+}

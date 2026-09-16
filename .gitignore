@@ -23,3 +23,6 @@ dist
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+# Referência externa com credenciais de outro projeto (não versionar)
+formulario-whatsapp-micro-sobrancelhas.html
