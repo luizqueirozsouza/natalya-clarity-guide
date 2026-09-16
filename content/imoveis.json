@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "apartamento-cambui-174m2",
+    "titulo": "Amplitude e verde no coração do Cambuí",
+    "tipo": "Apartamento",
+    "finalidade": "Venda",
+    "bairro": "Cambuí",
+    "cidade": "Campinas/SP",
+    "preco": null,
+    "area": 174,
+    "areaRotulo": "Área privativa",
+    "quartos": 4,
+    "suites": 2,
+    "vagas": 3,
+    "destaque": true,
+    "publicado": true,
+    "resumo": "Hall privativo, varanda generosa e lazer cercado por verde. Espaço e privacidade para viver o Cambuí.",
+    "ficha": {
+      "Área total": "239,26 m²",
+      "Condomínio": "R$ 2.700/mês",
+      "IPTU apartamento": "R$ 521,45/mês",
+      "IPTU das 3 vagas": "R$ 134,50/mês"
+    },
+    "capaAlt": "Piscina e área verde do condomínio no Cambuí"
+  },
+  {
+    "slug": "apartamento-cambui-70m2",
+    "titulo": "Um novo capítulo no Cambuí",
+    "tipo": "Apartamento",
+    "finalidade": "Venda",
+    "bairro": "Cambuí",
+    "cidade": "Campinas/SP",
+    "preco": 450000,
+    "area": 70,
+    "areaRotulo": "Área informada",
+    "quartos": 2,
+    "suites": null,
+    "vagas": 1,
+    "destaque": true,
+    "publicado": true,
+    "resumo": "Último andar, sacada e cozinha aberta. Um apartamento acolhedor com acesso pela Avenida Norte-Sul.",
+    "ficha": {
+      "Banheiros": "1 social + 1 de serviço",
+      "Condomínio": "R$ 612/mês",
+      "IPTU": "R$ 122,27/mês"
+    },
+    "capaAlt": "Sala de jantar integrada à sala de estar do apartamento de 70 m²"
+  },
+  {
+    "slug": "casa-sainte-helene-sousas",
+    "titulo": "Arquitetura e privacidade em Sousas",
+    "tipo": "Casa em condomínio",
+    "finalidade": "Venda",
+    "bairro": "Sousas",
+    "cidade": "Campinas/SP",
+    "preco": 9500000,
+    "area": 994,
+    "areaRotulo": "Área construída",
+    "quartos": 5,
+    "suites": 5,
+    "vagas": null,
+    "destaque": true,
+    "publicado": true,
+    "resumo": "No Sainte Hélène, cinco suítes, piscina aquecida, cinema e ambientes que se abrem para o verde.",
+    "ficha": {
+      "Condomínio residencial": "Sainte Hélène",
+      "Terreno": "1.048 m²",
+      "Condomínio": "R$ 3.000/mês",
+      "IPTU": "R$ 2.633/mês"
+    },
+    "capaAlt": "Living da residência Sainte Hélène com grandes janelas voltadas para o verde"
+  }
+]

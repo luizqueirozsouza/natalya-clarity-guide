@@ -1,0 +1,18 @@
+<section class="page-heading section-dark"><div class="container"><p class="eyebrow">Carteira imobiliária · Campinas e região</p><h1>Imóveis <em>selecionados.</em></h1><p>Encontre um espaço que faça sentido para o seu momento.<br>Explore os detalhes e fale diretamente com Natalia.</p></div></section>
+<section class="catalog-section"><div class="container">
+  <form class="filters" id="filtros" hidden aria-label="Filtrar imóveis">
+    <div class="filters-top"><h2 class="eyebrow">Encontre seu imóvel</h2><button class="text-link" type="reset">Limpar filtros ×</button></div>
+    <div class="filter-grid">
+      <label>Tipo<select name="tipo"><option value="">Todos os tipos</option>{{types}}</select></label>
+      <label>Região<select name="bairro"><option value="">Todas as regiões</option>{{locations}}</select></label>
+      <label>Valor de venda<select name="preco"><option value="">Todos os valores</option><option value="ate-500">Até R$ 500 mil</option><option value="500-1000">R$ 500 mil a R$ 1 milhão</option><option value="acima-1000">Acima de R$ 1 milhão</option><option value="consulta">Sob consulta</option></select></label>
+      <label>Dormitórios<select name="quartos"><option value="">Qualquer quantidade</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option><option value="5">5 ou mais</option></select></label>
+      <label>Ordenar<select name="ordem"><option value="destaques">Seleção de Natalia</option><option value="menor">Menor valor</option><option value="maior">Maior valor</option><option value="area">Maior área</option></select></label>
+    </div>
+  </form>
+  <noscript><p class="notice">Todos os imóveis estão listados abaixo. Ative o JavaScript para usar os filtros.</p></noscript>
+  <div class="catalog-summary"><p id="resultado" role="status" aria-live="polite">{{count}} imóveis encontrados</p><span>Venda · Campinas/SP</span></div>
+  <div class="property-grid" id="catalogo">{{cards}}</div>
+  <div class="empty-state" id="sem-resultados" hidden><h2>Nenhum imóvel nesta combinação.</h2><p>Experimente outras opções ou conte a Natalia o que você procura.</p><button class="button" type="reset" form="filtros">Ver todos os imóveis</button></div>
+  <div class="catalog-contact"><div><h2>Ainda procurando o seu <em>lugar?</em></h2><p>Conte o que é importante para você no próximo imóvel.</p></div><a class="button" href="{{general}}" target="_blank" rel="noopener noreferrer">Conversar com Natalia ↗</a></div>
+</div></section>
