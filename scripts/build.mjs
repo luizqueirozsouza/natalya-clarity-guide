@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -115,6 +116,26 @@ async function output(name, text) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, text, 'utf8');
 }
+const versionedAssets = ['/assets/css/site.css', '/assets/js/site.js', '/assets/js/catalog.js', '/assets/js/gallery.js', '/assets/js/qualificacao.js'];
+async function assetVersion(urlPath) {
+  try {
+    const buffer = await readFile(path.join(out, urlPath.replace(/^\//, '')));
+    return createHash('sha1').update(buffer).digest('hex').slice(0, 10);
+  } catch {
+    return '';
+  }
+}
+// Cache-busting: adiciona ?v=<hash> aos assets para o Cloudflare/navegador
+// nunca servirem CSS/JS antigos após um novo deploy.
+async function versionAssets(html) {
+  let result = html;
+  for (const asset of versionedAssets) {
+    const version = await assetVersion(asset);
+    if (!version) continue;
+    result = result.split(asset).join(`${asset}?v=${version}`);
+  }
+  return result;
+}
 const specs = p => [
   `${number(p.area)} m²`,
   p.quartos == null ? null : `${p.quartos} dormitórios`,
@@ -140,7 +161,7 @@ async function page({ file, url, title, description, content, bodyClass = '', sc
     header: render('header', { ...formVars, activeProperties: url.startsWith('/imoveis/') || url.startsWith('/atendimento/imovel/') ? 'aria-current="page"' : '' }),
     footer: render('footer', { ...formVars, whatsappLabel: formatPhone(config.whatsapp), year: new Date().getFullYear() }),
   });
-  await output(file, html);
+  await output(file, await versionAssets(html));
 }
 
 const person = {
