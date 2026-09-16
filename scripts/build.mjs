@@ -13,6 +13,7 @@ const money = value => value == null ? 'Valor sob consulta' : new Intl.NumberFor
 const number = value => new Intl.NumberFormat('pt-BR').format(value);
 const jsonFor = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const buildDate = new Date().toISOString().slice(0, 10);
+const formatPhone = n => `+${n.slice(0, 2)} ${n.slice(2, 4)} ${n.slice(4, 9)}-${n.slice(9)}`;
 
 const originInput = process.env.SITE_URL || config.url || process.env.CF_PAGES_URL;
 let origin = '';
@@ -137,7 +138,7 @@ async function page({ file, url, title, description, content, bodyClass = '', sc
     structured: jsonFor(structured),
     scripts, bodyClass, content,
     header: render('header', { ...formVars, activeProperties: url.startsWith('/imoveis/') || url.startsWith('/atendimento/imovel/') ? 'aria-current="page"' : '' }),
-    footer: render('footer', { ...formVars, year: new Date().getFullYear() }),
+    footer: render('footer', { ...formVars, whatsappLabel: formatPhone(config.whatsapp), year: new Date().getFullYear() }),
   });
   await output(file, html);
 }
