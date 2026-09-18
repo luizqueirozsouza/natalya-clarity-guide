@@ -174,7 +174,10 @@ const person = {
   knowsAbout: ['Compra e venda de imóveis', 'Locação', 'Administração imobiliária', 'Contratos'],
 };
 
-const faqItems = config.faq.map(item => `<details name="faq"><summary>${escape(item.pergunta)}</summary><p>${escape(item.resposta)}</p></details>`).join('\n  ');
+const faqItems = front => config.faq
+  .filter(item => item.frente === front)
+  .map(item => `<details name="faq"><summary>${escape(item.pergunta)}</summary><p>${escape(item.resposta)}</p></details>`)
+  .join('\n  ');
 await page({
   file: 'index.html', url: '/',
   title: 'Natalia Heiderich | Imóveis em Campinas e região',
@@ -186,7 +189,12 @@ await page({
     person,
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: config.faq.map(item => ({ '@type': 'Question', name: item.pergunta, acceptedAnswer: { '@type': 'Answer', text: item.resposta } })) },
   ],
-  content: render('home', { ...formVars, featured: properties.filter(p => p.destaque).map(card).join('\n'), faqItems }),
+  content: render('home', {
+    ...formVars,
+    featured: properties.filter(p => p.destaque).map(card).join('\n'),
+    faqImobiliario: faqItems('imobiliario'),
+    faqEmine: faqItems('emine'),
+  }),
 });
 
 const options = key => [...new Set(properties.map(p => p[key]))].map(value => `<option value="${escape(value)}">${escape(value)}</option>`).join('');
