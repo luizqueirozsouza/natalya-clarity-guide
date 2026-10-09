@@ -63,6 +63,8 @@ npm run mcp:publicar   # servico MCP local de publicacao
 
 O fluxo operacional completo esta em [`RUNBOOK.md`](RUNBOOK.md). As skills estao em [`skills/README.md`](skills/README.md); a publicacao pelo ChatGPT esta em [`skills/publicar-site-natalia/SETUP.md`](skills/publicar-site-natalia/SETUP.md).
 
+Para configurar o projeto em uma maquina nova, siga [`PRIMEIROS-PASSOS.md`](PRIMEIROS-PASSOS.md).
+
 ## Publicacao
 
 1. Faca a alteracao no Wix (CMS `Imoveis`/`ImoveisImagens` ou Wix Blog).
