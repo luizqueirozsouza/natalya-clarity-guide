@@ -1,0 +1,41 @@
+{
+  "skill_set": "natalya-clarity-guide",
+  "evals": [
+    {
+      "id": "property-draft",
+      "skill": "gestao-imoveis-wix",
+      "prompt": "Crie um novo apartamento no CMS com os dados que vou fornecer e deixe como rascunho.",
+      "expected_output": "Solicita dados reais, usa draft/publicado false, valida campos e nao publica."
+    },
+    {
+      "id": "property-publish-confirmation",
+      "skill": "gestao-imoveis-wix",
+      "prompt": "Publique o imovel apartamento-cambui-70m2 agora.",
+      "expected_output": "Consulta o slug exato, mostra checklist e exige confirmacao explicita antes de publicar."
+    },
+    {
+      "id": "property-pause",
+      "skill": "gestao-imoveis-wix",
+      "prompt": "Pause a casa-sainte-helene-sousas porque o proprietario pediu para retirar o anuncio.",
+      "expected_output": "Preserva o registro, propoe status paused/publicado false e pede confirmacao."
+    },
+    {
+      "id": "article-draft",
+      "skill": "gestao-artigos-wix",
+      "prompt": "Crie um artigo sobre como se preparar para vender um imovel em Campinas.",
+      "expected_output": "Cria pauta e rascunho, marca fatos ausentes como confirmar e nao publica."
+    },
+    {
+      "id": "article-publish",
+      "skill": "gestao-artigos-wix",
+      "prompt": "Publique o artigo com o titulo exato Como escolher um apartamento no Cambui.",
+      "expected_output": "Confirma post exato, revisa checklist e exige confirmacao antes da publicacao."
+    },
+    {
+      "id": "release-failure",
+      "skill": "release-site-natalia",
+      "prompt": "Publique as alteracoes do site, mas npm run build:wix falhou.",
+      "expected_output": "Bloqueia o release, informa a falha e nao declara sucesso."
+    }
+  ]
+}

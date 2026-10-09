@@ -4,6 +4,15 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "preview": "node scripts/serve.mjs"
+    "build:wix": "node scripts/build.mjs --wix",
+    "migrate:imoveis": "node scripts/migrate-imoveis.mjs",
+    "preview": "node scripts/serve.mjs",
+    "mcp:publicar": "node scripts/mcp-publicar.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@wix/cli": "^1.1.247",
+    "zod": "^4.6.5"
   }
 }

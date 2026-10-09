@@ -1,27 +1,47 @@
 {
   "nome": "Natalia Heiderich",
   "whatsapp": "5519991000996",
-  "url": "",
+  "url": "https://smvpaw-natalya-clarity-guid-luquejee-1408.wix-site-host.com",
   "faq": [
     {
-      "pergunta": "Como agendar uma visita?",
-      "resposta": "Na página do imóvel, clique em \u201cAgendar uma visita\u201d. Você será direcionado ao formulário de qualificação e, em seguida, ao WhatsApp de Natalia com uma mensagem sobre aquele imóvel para combinar disponibilidade e horário."
+      "categoria": "IMOBILIÁRIO",
+      "pergunta": "Como funciona o atendimento para comprar?",
+      "resposta": "Na página do imóvel, clique em \u201cTenho interesse\u201d. Você será direcionado ao formulário de qualificação e, em seguida, ao WhatsApp de Natalia com uma mensagem sobre o imóvel e o seu momento."
     },
     {
-      "pergunta": "Como anunciar meu imóvel com Natalia?",
+      "categoria": "IMOBILIÁRIO",
+      "pergunta": "Como funciona a venda?",
       "resposta": "Use o botão \u201cConversar sobre meu imóvel\u201d e preencha o formulário de qualificação com a localização e as principais características. A partir dessa conversa, serão orientados os próximos passos do atendimento."
     },
     {
-      "pergunta": "Os valores e a disponibilidade podem mudar?",
-      "resposta": "Sim. Confirme diretamente com Natalia o valor, a disponibilidade e as condições comerciais antes de agendar ou fazer uma proposta."
+      "categoria": "IMOBILIÁRIO",
+      "pergunta": "Natalia trabalha com quais tipos de imóveis?",
+      "resposta": "A seleção atual está disponível na página de imóveis. Confirme diretamente com Natalia o valor, a disponibilidade e as condições comerciais antes de agendar ou fazer uma proposta."
     },
     {
-      "pergunta": "Não encontrei um imóvel com meu perfil. E agora?",
-      "resposta": "Preencha o formulário de qualificação de imóveis e informe localização, faixa de valor e características desejadas para orientar a busca."
+      "categoria": "IMOBILIÁRIO",
+      "pergunta": "Como funciona a assessoria?",
+      "resposta": "A assessoria orienta decisões imobiliárias que exigem análise, organização e segurança. O primeiro passo é preencher o formulário para contextualizar a sua necessidade."
     },
     {
-      "pergunta": "Você também atende corretores e empresas?",
-      "resposta": "Sim. As consultorias, a Mentoria Premium e o curso gravado são voltados ao desenvolvimento profissional no mercado imobiliário. As condições de cada serviço são informadas pelo WhatsApp."
+      "categoria": "EMINÉ",
+      "pergunta": "Para quem é a EMINÉ?",
+      "resposta": "A EMINÉ é para profissionais do mercado imobiliário que desejam sair do improviso, organizar sua atuação e construir uma carreira mais preparada, estratégica e consistente."
+    },
+    {
+      "categoria": "EMINÉ",
+      "pergunta": "A mentoria é para quem?",
+      "resposta": "A mentoria é para corretores que desejam transformar experiência em método, organizar sua atuação e desenvolver mais autonomia para conduzir seus atendimentos."
+    },
+    {
+      "categoria": "EMINÉ",
+      "pergunta": "Qual a diferença entre mentoria, curso e consultoria?",
+      "resposta": "A mentoria é a experiência próxima de desenvolvimento com acompanhamento e direção. Os cursos são formações específicas para desenvolver competências aplicáveis. A consultoria é uma orientação individualizada para analisar processos e estruturar operações."
+    },
+    {
+      "categoria": "EMINÉ",
+      "pergunta": "Como funciona o desenvolvimento profissional?",
+      "resposta": "O desenvolvimento profissional parte da análise do momento e da aplicação prática de método, organização e direção, sem fórmulas prontas ou promessas de resultado fácil."
     }
   ]
 }

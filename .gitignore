@@ -2,24 +2,22 @@
 logs
 *.log
 npm-debug.log*
-yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
 node_modules
 dist
-.output
-.vinxi
-.tanstack
-.nitro
-*.local
-.wrangler/
-.dev.vars
 
 # Ferramentas e arquivos locais
 .playwright-mcp/
+.superpowers/
+.wix/
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+.mcp-publicar.env
+.env
+
+# Capturas e referencias locais (nao fazem parte do site)
+/*.png
