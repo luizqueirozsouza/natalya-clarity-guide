@@ -4,18 +4,18 @@
 import { createServer } from 'node:http';
 import { readFile, readdir, writeFile, access } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const distRoot = path.join(root, 'dist');
 const keyFile = path.join(root, '.mcp-publicar.env');
 const port = Number(process.env.MCP_PUBLICAR_PORT || 8899);
-const sessionId = 'natalia-publicar';
 
 function parseEnvFile(raw) {
   return raw.split(/\r?\n/).reduce((values, line) => {
@@ -117,30 +117,68 @@ export function createPublicarServer() {
   return server;
 }
 
-async function main() {
-  const apiKey = await loadApiKey();
-  const server = createPublicarServer();
+async function readJsonBody(request) {
+  const chunks = [];
+  for await (const chunk of request) chunks.push(chunk);
+  if (!chunks.length) return undefined;
+  const raw = Buffer.concat(chunks).toString('utf8').trim();
+  if (!raw) return undefined;
+  try { return JSON.parse(raw); } catch { return undefined; }
+}
 
-  createServer(async (request, response) => {
+export function createPublicarHttpServer(apiKey) {
+  const transports = new Map();
+
+  return createServer(async (request, response) => {
     response.setHeader('Access-Control-Allow-Origin', '*');
-    response.setHeader('Access-Control-Allow-Headers', 'content-type, x-mcp-api-key');
-    response.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    response.setHeader('Access-Control-Allow-Headers', 'content-type, x-mcp-api-key, mcp-session-id, mcp-protocol-version');
+    response.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+    response.setHeader('Access-Control-Expose-Headers', 'mcp-session-id');
     if (request.method === 'OPTIONS') { response.writeHead(204); response.end(); return; }
     if (request.headers['x-mcp-api-key'] !== apiKey) {
       response.writeHead(401, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify({ error: 'chave invalida' }));
       return;
     }
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => sessionId, req: request, res: response });
-    server.serve(transport).catch(error => {
-      if (!response.headersSent) {
-        response.writeHead(500, { 'Content-Type': 'application/json' });
-        response.end(JSON.stringify({ error: String(error?.message || error) }));
-      } else {
-        response.end();
+
+    const sessionId = request.headers['mcp-session-id'];
+    let transport;
+
+    if (typeof sessionId === 'string' && transports.has(sessionId)) {
+      transport = transports.get(sessionId);
+      await transport.handleRequest(request, response);
+      return;
+    }
+
+    if (request.method === 'POST') {
+      const body = await readJsonBody(request);
+      if (!isInitializeRequest(body)) {
+        response.writeHead(400, { 'Content-Type': 'application/json' });
+        response.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message: 'Bad Request: aguardava uma requisicao de inicializacao' }, id: null }));
+        return;
       }
-    });
-  }).listen(port, '127.0.0.1', () => {
+      transport = new StreamableHTTPServerTransport({
+        sessionIdGenerator: () => randomUUID(),
+        onsessioninitialized: (newSessionId) => { transports.set(newSessionId, transport); },
+      });
+      transport.onclose = () => {
+        if (transport.sessionId) transports.delete(transport.sessionId);
+      };
+      const server = createPublicarServer();
+      await server.connect(transport);
+      await transport.handleRequest(request, response, body);
+      return;
+    }
+
+    response.writeHead(400, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message: 'Bad Request: sessao MCP ausente' }, id: null }));
+  });
+}
+
+async function main() {
+  const apiKey = await loadApiKey();
+
+  createPublicarHttpServer(apiKey).listen(port, '127.0.0.1', () => {
     console.log(`Servidor MCP local em http://127.0.0.1:${port}`);
     console.log('Conecte no ChatGPT como servidor MCP coerente com estas ferramentas.');
     console.log('Chave de API (header x-mcp-api-key):', apiKey);
