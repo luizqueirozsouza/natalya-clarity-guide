@@ -356,6 +356,6 @@ await page({ file: '404.html', url: '/404.html', title: 'Página não encontrada
 
 const routes = ['/', route('/imoveis/'), route('/blog/'), ...properties.map(p => p.url), ...qualificacao.servicos.map(s => forms[s.slug]), ...(wixHeadless ? posts.map(post => route(post.url)) : [])];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(url => `  <url><loc>${escape(origin + url)}</loc><lastmod>${buildDate}</lastmod></url>`).join('\n')}\n</urlset>\n`;
-await output('sitemap.xml', sitemap);
-await output('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+await output('sitemap-index.xml', sitemap);
+await output('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap-index.xml\n`);
 console.log(`Site gerado em dist/: ${routes.length} rotas + 404, ${properties.length} imóveis, ${properties.reduce((sum, p) => sum + p.photos.length, 0)} fotos, ${qualificacao.servicos.length} formulários de qualificação.`);

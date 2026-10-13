@@ -19,7 +19,7 @@ Este documento explica como operar artigos e imoveis, gerar o Headless e publica
 4. Execute `npm run build:wix`.
 5. Execute `npm run preview` e revise o resultado.
 6. Execute `npx wix release`.
-7. Valide o site publicado em `https://natalya-clarity-guid-luquejee-1408.wix-site-host.com`.
+7. Valide o site publicado em `https://www.emine.imb.br`.
 
 O `dist/` e sempre gerado novamente. Nao edite esse diretorio manualmente.
 
