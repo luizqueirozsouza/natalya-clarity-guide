@@ -63,6 +63,8 @@ npm run mcp:publicar   # servico MCP local de publicacao
 
 O fluxo operacional completo esta em [`RUNBOOK.md`](RUNBOOK.md). As skills estao em [`skills/README.md`](skills/README.md); a publicacao pelo ChatGPT esta em [`skills/publicar-site-natalia/SETUP.md`](skills/publicar-site-natalia/SETUP.md).
 
+Para o fluxo de uso pelo ChatGPT ou Claude com os MCPs oficiais do Wix e GitHub Actions, consulte [`docs/CHATGPT-WIX-GITHUB.md`](docs/CHATGPT-WIX-GITHUB.md). O workflow manual está em `.github/workflows/atualizar-site-wix.yml`; ele exige os secrets `WIX_API_KEY`, `WIX_CLI_API_KEY` e `SITE_URL` configurados diretamente no GitHub.
+
 Para configurar o projeto em uma maquina nova, siga [`PRIMEIROS-PASSOS.md`](PRIMEIROS-PASSOS.md).
 
 ## Publicacao

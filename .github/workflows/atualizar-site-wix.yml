@@ -1,0 +1,42 @@
+name: Atualizar site no Wix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  atualizar-site:
+    name: Testar, gerar e publicar
+    runs-on: ubuntu-latest
+    env:
+      WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+      WIX_CLI_API_KEY: ${{ secrets.WIX_CLI_API_KEY }}
+      WIX_SITE_ID: ${{ secrets.WIX_SITE_ID }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Gerar site a partir do Wix
+        run: npm run build:wix
+
+      - name: Autenticar Wix CLI
+        run: npx wix login --api-key "$WIX_CLI_API_KEY"
+
+      - name: Publicar site Headless
+        run: npx wix release
