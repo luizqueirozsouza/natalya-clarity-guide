@@ -64,6 +64,25 @@ test('does not invent optional post content', () => {
   assert.equal(result.html, '');
 });
 
+test('normalizes the Wix Blog media.wixMedia.image cover shape', () => {
+  const result = normalizePost({
+    title: 'Artigo com capa Wix',
+    slug: 'artigo-com-capa-wix',
+    media: {
+      wixMedia: {
+        image: {
+          url: 'https://static.wixstatic.com/media/wix-cover.jpg',
+          altText: 'Fachada de imóvel',
+        },
+      },
+      altText: 'Fachada de imóvel',
+    },
+  });
+
+  assert.equal(result.cover, 'https://static.wixstatic.com/media/wix-cover.jpg');
+  assert.equal(result.coverAlt, 'Fachada de imóvel');
+});
+
 test('loads published posts with bounded paging and Wix authorization', async () => {
   const calls = [];
   const fetchImpl = async (url, options) => {

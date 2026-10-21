@@ -61,7 +61,7 @@ function renderNode(node = {}) {
 }
 
 function imageData(post) {
-  return post.media?.image || post.media?.media?.image || post.heroImage || {};
+  return post.media?.image || post.media?.wixMedia?.image || post.media?.media?.image || post.heroImage || {};
 }
 
 export function normalizePost(post = {}) {
