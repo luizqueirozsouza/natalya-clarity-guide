@@ -37,7 +37,7 @@ async function queryCollection({ apiKey, siteId, collection, fetchImpl }) {
 }
 
 function safeRichText(value) {
-  return String(value || '').replace(/<(?!\\/?(?:p|strong|em|br)\\b)[^>]*>/gi, '');
+  return String(value || '').replace(/<(?!\/?(?:p|strong|em|br)\b)[^>]*>/gi, '');
 }
 
 export function normalizeProperty(item, images) {
