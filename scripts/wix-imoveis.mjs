@@ -89,7 +89,6 @@ function toTimestamp(value) {
 function publicationTimestamp(property) {
   return toTimestamp(property.dataPublicacao)
     ?? toTimestamp(property._createdDate)
-    ?? toTimestamp(property._updatedDate)
     ?? 0;
 }
 
