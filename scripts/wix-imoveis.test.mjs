@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { loadPublishedProperties, normalizeProperty } from './wix-imoveis.mjs';
+import { loadPublishedProperties, normalizeProperty, sortPropertiesNewestFirst } from './wix-imoveis.mjs';
 
 test('normalizes a published CMS item and orders its own gallery', () => {
   const property = normalizeProperty({ data: {
@@ -81,4 +81,57 @@ test('does not expose unpublished items even when a cover exists', async () => {
   };
 
   assert.deepEqual(await loadPublishedProperties({ apiKey: 'key', siteId: 'site', fetchImpl }), []);
+});
+
+
+test('sorts published properties by publication date and falls back to creation date', () => {
+  const properties = [
+    {
+      slug: 'old-property-updated-lately',
+      _createdDate: { $date: '2026-09-01T00:00:00.000Z' },
+      _updatedDate: { $date: '2026-12-06T00:00:00.000Z' },
+    },
+    {
+      slug: 'new-property-without-publication-date',
+      _createdDate: { $date: '2026-12-07T00:00:00.000Z' },
+    },
+    {
+      slug: 'published-most-recently',
+      dataPublicacao: { $date: '2026-12-08T00:00:00.000Z' },
+      _createdDate: { $date: '2026-12-01T00:00:00.000Z' },
+    },
+    {
+      slug: 'published-before-new-property',
+      dataPublicacao: '2026-12-05T00:00:00.000Z',
+      _createdDate: { $date: '2026-12-04T00:00:00.000Z' },
+    },
+  ];
+
+  assert.deepEqual(
+    sortPropertiesNewestFirst(properties).map(property => property.slug),
+    [
+      'published-most-recently',
+      'new-property-without-publication-date',
+      'published-before-new-property',
+      'old-property-updated-lately',
+    ]
+  );
+  assert.deepEqual(properties.map(property => property.slug), [
+    'old-property-updated-lately',
+    'new-property-without-publication-date',
+    'published-most-recently',
+    'published-before-new-property',
+  ]);
+});
+
+test('homepage selection takes only the three newest properties', () => {
+  const properties = Array.from({ length: 5 }, (_, index) => ({
+    slug: `property-${index + 1}`,
+    _createdDate: { $date: `2026-12-0${index + 1}T00:00:00.000Z` },
+  }));
+
+  assert.deepEqual(
+    sortPropertiesNewestFirst(properties).slice(0, 3).map(property => property.slug),
+    ['property-5', 'property-4', 'property-3']
+  );
 });
