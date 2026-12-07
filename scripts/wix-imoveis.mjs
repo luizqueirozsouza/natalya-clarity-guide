@@ -78,3 +78,21 @@ export async function loadPublishedProperties({ apiKey, siteId, fetchImpl = fetc
     // A valid CMS cover is sufficient for a catalog card. A gallery is optional.
     .filter(property => property.slug && property.titulo && property.cover);
 }
+
+function toTimestamp(value) {
+  const raw = value && typeof value === 'object' ? value.$date ?? value.date : value;
+  if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+  const timestamp = Date.parse(raw);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function publicationTimestamp(property) {
+  return toTimestamp(property.dataPublicacao)
+    ?? toTimestamp(property._createdDate)
+    ?? toTimestamp(property._updatedDate)
+    ?? 0;
+}
+
+export function sortPropertiesNewestFirst(properties) {
+  return [...properties].sort((left, right) => publicationTimestamp(right) - publicationTimestamp(left));
+}
