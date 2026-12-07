@@ -27,7 +27,7 @@ Site de corretora de imóveis publicado no **Wix Headless**. **Sem framework** �
 ## Regras importantes
 
 - **Nunca edite `dist/`** — é reescrito a cada build.
-- **A fonte publicada é o Wix**: imóveis em `Imoveis`/`ImoveisImagens` e artigos no Wix Blog. `content/imoveis.json` é só para desenvolvimento e migração.
+- **A fonte publicada é o Wix**: imóveis em `Imoveis`/`ImoveisImagens` e artigos no Wix Blog. `content/imoveis.json` é só para desenvolvimento e migração. A seção de imóveis da página inicial sempre exibe os 3 imóveis publicados mais recentes, ordenados por `dataPublicacao` e, quando ausente, por `_createdDate`; não depende do campo `destaque`.
 - **Mantenha a identidade visual** (paleta em `site.css`): fundo `#f5f2ec`, texto `#2b2a26`, dourado `#a3833e`, serifada DM Serif Display + Manrope. Não troque por um template genérico.
 - **Foco comercial**: corretagem (imóveis à venda + atendimento a proprietários) em primeiro plano; consultoria, mentoria e curso em segundo plano. Não inverter essa hierarquia.
 - **WhatsApp único**: número `5519991000996`. **Nenhum CTA vai direto ao WhatsApp**: todo botão de contato passa pelo formulário de qualificação (`/atendimento/<servico>/`) e a mensagem pré-preenchida é gerada pelo motor em `site/assets/js/qualificacao.js`. Nunca inventar e-mail, telefone, CRECI ou redes sociais.
