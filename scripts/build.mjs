@@ -228,7 +228,7 @@ await page({
   ],
    content: render('home', {
      ...formVars,
-     featured: properties.filter(p => p.destaque).map(card).join('\n'),
+     featured: sortPropertiesNewestFirst(properties).slice(0, 3).map(card).join('\n'),
      faqItems,
      recentPosts: posts.slice(0, 4).map(postCard).join('\n'),
      recentEmpty: posts.length ? '' : '<p class="blog-empty">Os primeiros artigos estão sendo preparados. Em breve, novos conteúdos sobre imóveis e decisões patrimoniais.</p>',
