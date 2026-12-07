@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPublishedPosts } from './wix-blog.mjs';
-import { loadPublishedProperties } from './wix-imoveis.mjs';
+import { loadPublishedProperties, sortPropertiesNewestFirst } from './wix-imoveis.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
